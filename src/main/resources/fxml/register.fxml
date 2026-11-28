@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="540" prefWidth="960" spacing="14" styleClass="register-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lostandfoundsystem.controller.RegisterController">
+
+    <padding>
+        <Insets bottom="30" left="50" right="50" top="30" />
+    </padding>
+
+    <!-- 标题 -->
+    <Label styleClass="login-title" text="📝 用户注册" />
+    <Label styleClass="login-subtitle" text="填写以下信息创建账号" />
+
+    <Separator />
+
+    <!-- 姓名 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="姓名 *" />
+        <TextField fx:id="usernameField" promptText="请输入真实姓名" />
+    </VBox>
+
+    <!-- 学号 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="学号 / 工号 *" />
+        <TextField fx:id="studentIdField" promptText="请输入学号或工号" />
+    </VBox>
+
+    <!-- 院系 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="院系" />
+        <TextField fx:id="departmentField" promptText="请输入所在院系" />
+    </VBox>
+
+    <!-- 电话 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="联系电话 *" />
+        <TextField fx:id="phoneField" promptText="请输入手机号码" />
+    </VBox>
+
+    <!-- 邮箱 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="邮箱" />
+        <TextField fx:id="emailField" promptText="请输入邮箱地址（可选）" />
+    </VBox>
+
+    <!-- 密码 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="密码 *" />
+        <PasswordField fx:id="passwordField" promptText="请设置密码（至少6位）" />
+    </VBox>
+
+    <!-- 确认密码 -->
+    <VBox spacing="4">
+        <Label styleClass="form-label" text="确认密码 *" />
+        <PasswordField fx:id="confirmPasswordField" promptText="请再次输入密码" />
+    </VBox>
+
+    <!-- 错误/成功信息 -->
+    <Label fx:id="messageLabel" managed="false" styleClass="error-label" text="" visible="false" />
+
+    <!-- 注册按钮 -->
+    <Button onAction="#handleRegister" styleClass="primary-button" text="注 册" />
+
+    <!-- 返回登录 -->
+    <HBox alignment="CENTER" spacing="6">
+        <Label style="-fx-text-fill: #757575; -fx-font-size: 14px;" text="已有账号？" />
+        <Hyperlink onAction="#handleGoToLogin" text="去登录" />
+    </HBox>
+
+</VBox>

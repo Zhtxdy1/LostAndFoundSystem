@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="540" prefWidth="960" spacing="20" styleClass="login-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lostandfoundsystem.controller.LoginController">
+
+    <padding>
+        <Insets bottom="40" left="50" right="50" top="40" />
+    </padding>
+
+    <!-- 标题 -->
+    <Label styleClass="login-title" text="🏫 校园失物招领系统" />
+    <Label styleClass="login-subtitle" text="请登录您的账号" />
+
+    <Separator />
+
+    <!-- 学号 -->
+    <VBox spacing="6">
+        <Label styleClass="form-label" text="学号 / 工号" />
+        <TextField fx:id="studentIdField" promptText="请输入学号或工号" />
+    </VBox>
+
+    <!-- 密码 -->
+    <VBox spacing="6">
+        <Label styleClass="form-label" text="密码" />
+        <PasswordField fx:id="passwordField" promptText="请输入密码" />
+    </VBox>
+
+    <!-- 错误信息 -->
+    <Label fx:id="errorLabel" managed="false" styleClass="error-label" text="" visible="false" />
+
+    <!-- 登录按钮 -->
+    <Button onAction="#handleLogin" styleClass="primary-button" text="登 录" />
+
+    <!-- 跳转注册 -->
+    <HBox alignment="CENTER" spacing="6">
+        <Label style="-fx-text-fill: #757575; -fx-font-size: 14px;" text="还没有账号？" />
+        <Hyperlink onAction="#handleGoToRegister" text="立即注册" />
+    </HBox>
+
+</VBox>

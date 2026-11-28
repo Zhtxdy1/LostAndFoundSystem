@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.lostandfoundsystem.controller.DashboardController"
+            fitToWidth="true"
+            style="-fx-background-color: #f5f7fa; -fx-background: #f5f7fa; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-background-color: #f5f7fa; -fx-padding: 30 40 40 40;">
+
+        <!-- ===== 标题 ===== -->
+        <Label text="📊 数据仪表盘"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+        <!-- ===== 第1行：统计卡片 ===== -->
+        <GridPane hgap="16" vgap="16">
+            <!-- 今日寻物 -->
+            <VBox alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" prefWidth="180">
+                <Label text="📋 今日寻物" style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                <Label fx:id="todayLostLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+            </VBox>
+            <!-- 今日招领 -->
+            <VBox alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" prefWidth="180">
+                <Label text="🏷️ 今日招领" style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                <Label fx:id="todayFoundLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #388E3C;"/>
+            </VBox>
+            <!-- 今日成功认领 -->
+            <VBox alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" prefWidth="180">
+                <Label text="✅ 今日成功认领" style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                <Label fx:id="todayClaimLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #E65100;"/>
+            </VBox>
+            <!-- 认领成功率 -->
+            <VBox alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" prefWidth="180">
+                <Label text="📈 认领成功率" style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                <Label fx:id="successRateLabel" text="0%" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #7C4DFF;"/>
+            </VBox>
+
+            <!-- 本月数据（第二行） -->
+            <VBox alignment="CENTER" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                  style="-fx-background-color: #E3F2FD; -fx-background-radius: 8; -fx-padding: 12 20 12 20;">
+                <Label text="本月寻物" style="-fx-font-size: 13px; -fx-text-fill: #1976D2;"/>
+                <Label fx:id="monthLostLabel" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                  style="-fx-background-color: #E8F5E9; -fx-background-radius: 8; -fx-padding: 12 20 12 20;">
+                <Label text="本月招领" style="-fx-font-size: 13px; -fx-text-fill: #388E3C;"/>
+                <Label fx:id="monthFoundLabel" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #388E3C;"/>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.rowIndex="1" GridPane.columnIndex="2"
+                  style="-fx-background-color: #FFF3E0; -fx-background-radius: 8; -fx-padding: 12 20 12 20;">
+                <Label text="本月成功认领" style="-fx-font-size: 13px; -fx-text-fill: #E65100;"/>
+                <Label fx:id="monthClaimLabel" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #E65100;"/>
+            </VBox>
+            <Region GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <!-- ===== 第2行：各类别占比（饼图） ===== -->
+        <HBox spacing="20">
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="📊 各类别失物占比" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <PieChart fx:id="lostCategoryChart" title="失物分类" legendVisible="true" prefHeight="280"/>
+            </VBox>
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="📊 各类别招领占比" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <PieChart fx:id="foundCategoryChart" title="招领分类" legendVisible="true" prefHeight="280"/>
+            </VBox>
+        </HBox>
+
+        <!-- ===== 第3行：趋势 + 对比（折线图 + 柱状图） ===== -->
+        <HBox spacing="20">
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="📈 近12月丢物趋势" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <LineChart fx:id="trendChart" title="寻物发布趋势" legendVisible="true" prefHeight="250">
+                    <xAxis>
+                        <CategoryAxis label="月份"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="数量" forceZeroInRange="true"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="📊 失物 vs 招领 对比" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <BarChart fx:id="comparisonChart" title="月度对比" legendVisible="true" prefHeight="250">
+                    <xAxis>
+                        <CategoryAxis label="月份"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="数量" forceZeroInRange="true"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- ===== 第4行：高频物品 + 热门地点 ===== -->
+        <HBox spacing="20">
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="🔥 高频丢失物品 Top 10" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <ListView fx:id="topItemsListView" prefHeight="180">
+                    <placeholder>
+                        <Label text="暂无数据" style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px;"/>
+                    </placeholder>
+                </ListView>
+            </VBox>
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <Label text="📍 热门丢失地点 Top 5" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                <ListView fx:id="topLocationsListView" prefHeight="180">
+                    <placeholder>
+                        <Label text="暂无数据" style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px;"/>
+                    </placeholder>
+                </ListView>
+            </VBox>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

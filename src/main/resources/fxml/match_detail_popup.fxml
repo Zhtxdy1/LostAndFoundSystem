@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.MatchDetailPopupController"
+      spacing="12"
+      style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 20, 0, 0, 4);">
+
+    <!-- ===== 标题行 ===== -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="📊 匹配详情"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+        <Label fx:id="matchScoreLabel" text="匹配度: 0%"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="✕" onAction="#handleClose"
+                style="-fx-background-color: transparent; -fx-text-fill: #78909C; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 4 8 4 8;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- ===== 信息网格 ===== -->
+    <GridPane hgap="12" vgap="8">
+        <Label text="物品名称：" GridPane.rowIndex="0" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="itemNameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="分类：" GridPane.rowIndex="1" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="categoryLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="地点：" GridPane.rowIndex="2" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="locationLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="时间：" GridPane.rowIndex="3" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="timeLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="发布者：" GridPane.rowIndex="4" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="publisherLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="状态：" GridPane.rowIndex="5" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="statusLabel" GridPane.rowIndex="5" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #263238;"/>
+
+        <Label text="描述：" GridPane.rowIndex="6" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <Label fx:id="descriptionLabel" GridPane.rowIndex="6" GridPane.columnIndex="1"
+               style="-fx-font-size: 14px; -fx-text-fill: #546E7A; -fx-wrap-text: true;"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- ===== 各维度得分 ===== -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="类别" style="-fx-font-size: 12px; -fx-text-fill: #78909C;"/>
+            <Label fx:id="categoryScoreLabel" text="0分" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="地点" style="-fx-font-size: 12px; -fx-text-fill: #78909C;"/>
+            <Label fx:id="locationScoreLabel" text="0分" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="时间" style="-fx-font-size: 12px; -fx-text-fill: #78909C;"/>
+            <Label fx:id="timeScoreLabel" text="0分" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="特征" style="-fx-font-size: 12px; -fx-text-fill: #78909C;"/>
+            <Label fx:id="keywordScoreLabel" text="0分" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+        </VBox>
+    </HBox>
+
+    <!-- ===== 联系方式（仅当匹配的是招领且审核通过时显示） ===== -->
+    <Label fx:id="contactLabel" text="" visible="false" managed="false"
+           style="-fx-font-size: 14px; -fx-text-fill: #4CAF50; -fx-font-weight: bold;"/>
+
+</VBox>

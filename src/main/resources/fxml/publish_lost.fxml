@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<ScrollPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.lostandfoundsystem.controller.PublishLostController"
+            fitToWidth="true"
+            style="-fx-background-color: #f5f7fa; -fx-background: #f5f7fa; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-background-color: #f5f7fa; -fx-padding: 30 40 40 40;">
+
+        <!-- ========== 标题 ========== -->
+        <Label text="✏️ 发布寻物启事"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+        <Label text="填写丢失物品的详细信息，提交后等待管理员审核"
+               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+
+        <!-- ========== 表单卡片 ========== -->
+        <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 24 28 24 28; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+
+            <!-- ===== 第1行：物品名称 + 分类 ===== -->
+            <HBox spacing="20">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="物品名称 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                    <TextField fx:id="itemNameField" promptText="请输入物品名称"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="分类 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                    <ComboBox fx:id="categoryCombo" promptText="请选择分类" style="-fx-pref-width: 200;"/>
+                </VBox>
+            </HBox>
+
+            <!-- ===== 第2行：丢失时间 + 丢失地点 ===== -->
+            <HBox spacing="20">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="丢失时间 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                    <DatePicker fx:id="lostDatePicker" promptText="选择日期" style="-fx-pref-width: 200;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="丢失地点 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                    <TextField fx:id="lostLocationField" promptText="如：图书馆三楼、二食堂"/>
+                </VBox>
+            </HBox>
+
+            <!-- ===== 第3行：图片上传 ===== -->
+            <VBox spacing="4">
+                <Label text="物品图片" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                <Label text="（可选，建议上传图片帮助识别）" style="-fx-font-size: 12px; -fx-text-fill: #BDBDBD;"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="imagePathField" promptText="选择图片文件"
+                               style="-fx-background-color: #f5f7fa; -fx-pref-width: 400; -fx-cursor: text;"/>
+                    <Button text="📁 浏览" onAction="#handleChooseImage"
+                            style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+                    <Button text="✕ 清除" onAction="#handleClearImage"
+                            style="-fx-background-color: transparent; -fx-text-fill: #f44336; -fx-font-size: 13px; -fx-cursor: hand;"/>
+                </HBox>
+                <!-- 图片预览 -->
+                <HBox fx:id="previewContainer" visible="false" managed="false">
+                    <Label text="预览：" style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+                    <ImageView fx:id="previewImage" fitHeight="100" fitWidth="100" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);"/>
+                </HBox>
+            </VBox>
+
+            <!-- ===== 第4行：物品描述 ===== -->
+            <VBox spacing="4">
+                <Label text="物品描述 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                <TextArea fx:id="descriptionArea" promptText="请详细描述物品的特征、品牌、颜色、标记等"
+                          style="-fx-pref-height: 100; -fx-wrap-text: true; -fx-background-color: #f5f7fa; -fx-background-radius: 4;"/>
+            </VBox>
+
+            <!-- ===== 第5行：联系方式设置 ===== -->
+            <VBox spacing="8">
+                <Label text="联系方式设置" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                <VBox spacing="8" style="-fx-background-color: #f9fbe7; -fx-background-radius: 4; -fx-padding: 12 16 12 16;">
+                    <CheckBox fx:id="contactVisibleCheck" text="公开联系方式"
+                              style="-fx-font-size: 14px; -fx-text-fill: #424242;"/>
+                    <Label text="勾选后，您的联系方式将在寻物大厅对所有人可见。若不勾选，则仅管理员可见。"
+                           style="-fx-font-size: 12px; -fx-text-fill: #78909C; -fx-padding: 0 0 0 24;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="联系电话：" style="-fx-font-size: 14px; -fx-text-fill: #424242;"/>
+                        <TextField fx:id="contactField" promptText="请输入联系电话（默认使用注册手机号）"
+                                   style="-fx-pref-width: 250;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- ===== 提交按钮 ===== -->
+            <HBox spacing="12" alignment="CENTER">
+                <Button fx:id="submitBtn" text="📤 提交发布" onAction="#handleSubmit"
+                        style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 12 48 12 48; -fx-cursor: hand;"/>
+                <Button text="🔄 重置" onAction="#handleReset"
+                        style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-font-size: 14px; -fx-background-radius: 6; -fx-padding: 10 24 10 24; -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- ===== 消息提示 ===== -->
+            <Label fx:id="messageLabel" text="" visible="false" managed="false"
+                   style="-fx-font-size: 14px; -fx-wrap-text: true; -fx-padding: 8 0 0 0;"/>
+
+        </VBox>
+    </VBox>
+</ScrollPane>

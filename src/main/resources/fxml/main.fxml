@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.lostandfoundsystem.controller.MainController">
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <top>
+        <HBox style="-fx-background-color: #1976D2; -fx-padding: 12 20 12 20; -fx-spacing: 20;"
+              alignment="CENTER_LEFT">
+            <!-- 系统标题 -->
+            <Label text="🏫 校园失物招领管理系统"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- 用户信息 -->
+            <HBox alignment="CENTER" spacing="12">
+                <Label fx:id="usernameLabel" text="用户"
+                       style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label fx:id="roleLabel" text="普通用户"
+                       style="-fx-text-fill: #BBDEFB; -fx-font-size: 12px; -fx-background-color: rgba(255,255,255,0.2); -fx-padding: 2 10 2 10; -fx-background-radius: 10;"/>
+                <Button text="退出登录" onAction="#handleLogout"
+                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand; -fx-border-color: rgba(255,255,255,0.4); -fx-border-radius: 4; -fx-padding: 6 16 6 16;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ==================== 左侧边栏 ==================== -->
+    <left>
+        <VBox fx:id="sidebar"
+              style="-fx-background-color: #263238; -fx-pref-width: 200; -fx-min-width: 180;">
+            <padding>
+                <Insets top="16" right="8" bottom="16" left="8"/>
+            </padding>
+
+
+
+            <!-- 普通用户菜单 -->
+            <ToggleButton fx:id="menuHome" text="📋 首页"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuHome"/>
+
+            <ToggleButton fx:id="menuLostHall" text="🔍 寻物大厅"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuLostHall"/>
+
+            <ToggleButton fx:id="menuFoundHall" text="🏷️ 招领大厅"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuFoundHall"/>
+
+            <Separator style="-fx-background-color: #37474F;"/>
+
+            <ToggleButton fx:id="menuPublishLost" text="✏️ 发布寻物"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuPublishLost"/>
+
+            <ToggleButton fx:id="menuPublishFound" text="✏️ 发布招领"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuPublishFound"/>
+
+            <Separator style="-fx-background-color: #37474F;"/>
+
+            <ToggleButton fx:id="menuMyLost" text="📂 我的寻物"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuMyLost"/>
+
+            <ToggleButton fx:id="menuMyFound" text="📂 我的招领"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuMyFound"/>
+
+            <ToggleButton fx:id="menuMyMessages" text="💬 我的消息"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuMyMessages"/>
+
+            <ToggleButton fx:id="menuMyClaims" text="📋 认领记录"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuMyClaims"/>
+
+            <Separator style="-fx-background-color: #37474F;"/>
+
+            <ToggleButton fx:id="menuProfile" text="👤 个人信息"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuProfile"/>
+
+            <ToggleButton fx:id="menuFeedback" text="💬 留言反馈"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuFeedback"/>
+
+            <!-- 管理员专属菜单（默认隐藏） -->
+            <Separator fx:id="adminSeparator" style="-fx-background-color: #37474F;" visible="false"/>
+
+            <ToggleButton fx:id="menuDashboard" text="📊 仪表盘"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuDashboard" visible="false"/>
+
+            <ToggleButton fx:id="menuUserManage" text="👥 用户管理"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuUserManage" visible="false"/>
+
+            <ToggleButton fx:id="menuAuditLost" text="✅ 寻物审核"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuAuditLost" visible="false"/>
+
+            <ToggleButton fx:id="menuAuditFound" text="✅ 招领审核"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuAuditFound" visible="false"/>
+
+            <ToggleButton fx:id="menuAuditClaim" text="✅ 认领审核"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuAuditClaim" visible="false"/>
+
+            <ToggleButton fx:id="menuCategory" text="🏷️ 分类管理"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuCategory" visible="false"/>
+
+            <ToggleButton fx:id="menuAnnouncement" text="📢 公告管理"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuAnnouncement" visible="false"/>
+
+            <ToggleButton fx:id="menuFeedbackManage" text="💬 留言管理"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuFeedbackManage" visible="false"/>
+
+            <ToggleButton fx:id="menuLog" text="📋 操作日志"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuLog" visible="false"/>
+
+            <ToggleButton fx:id="menuExport" text="📤 数据导出"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuExport" visible="false"/>
+
+            <ToggleButton fx:id="menuBackup" text="💾 数据备份"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECEFF1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16 10 16; -fx-cursor: hand;"
+                    onAction="#handleMenuBackup" visible="false"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- 版本信息 -->
+            <Label text="v1.0"
+                   style="-fx-text-fill: #546E7A; -fx-font-size: 12px; -fx-alignment: CENTER;"/>
+        </VBox>
+    </left>
+
+    <!-- ==================== 内容区域 ==================== -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f5f7fa;">
+
+            <!-- ========== 首页内容（默认显示） ========== -->
+            <VBox fx:id="homeContent" spacing="20" style="-fx-padding: 30 40 30 40;">
+                <!-- 欢迎横幅 -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="welcomeLabel" text="欢迎回来，用户！"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                    <Label fx:id="dateLabel" text=""
+                           style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- 统计卡片行 -->
+                <HBox spacing="20" alignment="CENTER">
+                    <!-- 今日寻物 -->
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 20 30 20 30; -fx-pref-width: 200;">
+                        <Label text="📋 今日寻物"
+                               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                        <Label fx:id="todayLostCount" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+                    </VBox>
+
+                    <!-- 今日招领 -->
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 20 30 20 30; -fx-pref-width: 200;">
+                        <Label text="🏷️ 今日招领"
+                               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                        <Label fx:id="todayFoundCount" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #388E3C;"/>
+                    </VBox>
+
+                    <!-- 今日成功认领 -->
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 20 30 20 30; -fx-pref-width: 200;">
+                        <Label text="✅ 今日成功认领"
+                               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+                        <Label fx:id="todayClaimCount" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #E65100;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- 快速入口 -->
+                <HBox spacing="20" alignment="CENTER">
+                    <Button text="✏️ 发布寻物" onAction="#handleMenuPublishLost"
+                            style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 16 40 16 40; -fx-cursor: hand;"/>
+                    <Button text="✏️ 发布招领" onAction="#handleMenuPublishFound"
+                            style="-fx-background-color: #388E3C; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 16 40 16 40; -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- 公告栏 -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                    <Label text="📢 最新公告"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                    <Separator/>
+                    <VBox fx:id="announcementList" spacing="8"/>
+                    <Label fx:id="noAnnouncementLabel" text="暂无公告" visible="false"
+                           style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px; -fx-alignment: CENTER;"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

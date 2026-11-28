@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.MatchPopupController"
+      spacing="16"
+      style="-fx-background-color: white; -fx-padding: 20 24 20 24;">
+
+    <!-- ===== 标题 ===== -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="🔍 智能匹配推荐"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+        <Label text="（系统为您找到以下可能匹配的物品）"
+               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="✕ 关闭" onAction="#handleClose"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- ===== 匹配结果列表 ===== -->
+    <ListView fx:id="resultListView" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="暂无匹配结果"
+                   style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+        </placeholder>
+    </ListView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Label fx:id="resultCountLabel" text="共 0 条匹配"
+               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.Integer?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.FeedbackController"
+      spacing="20"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 30 40 40 40;">
+
+    <!-- ========== 标题 ========== -->
+    <Label text="💬 留言反馈"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+    <!-- ========== 提交反馈卡片 ========== -->
+    <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+
+        <Label text="提交反馈"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+        <TextArea fx:id="feedbackArea" promptText="请描述您的问题、建议或举报内容..."
+                  style="-fx-pref-height: 100; -fx-wrap-text: true; -fx-background-color: #f5f7fa; -fx-background-radius: 4;"/>
+
+        <Label fx:id="feedbackMessageLabel" text="" visible="false" managed="false"
+               style="-fx-font-size: 14px; -fx-wrap-text: true;"/>
+
+        <HBox alignment="CENTER">
+            <Button text="📤 提交反馈" onAction="#handleSubmitFeedback"
+                    style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 40 10 40; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- ========== 我的反馈记录卡片 ========== -->
+    <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="我的反馈记录"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+            <Label fx:id="countLabel" text="共 0 条"
+                   style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+        </HBox>
+
+        <!-- 反馈列表（使用 ListView 展示） -->
+        <ListView fx:id="feedbackListView" VBox.vgrow="ALWAYS">
+            <placeholder>
+                <Label text="您还没有提交过反馈"
+                       style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px;"/>
+            </placeholder>
+        </ListView>
+
+        <!-- 分页控件 -->
+        <HBox spacing="12" alignment="CENTER" style="-fx-padding: 8 0 4 0;">
+            <Button text="◀ 上一页" onAction="#handlePrevPage"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+            <Label fx:id="pageInfoLabel" text="第 1 / 1 页"
+                   style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+            <Button text="下一页 ▶" onAction="#handleNextPage"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="每页显示：" style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+            <ComboBox fx:id="pageSizeCombo" value="5" style="-fx-pref-width: 70;"
+                      onAction="#handlePageSizeChange">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <Integer fx:value="5"/>
+                        <Integer fx:value="10"/>
+                        <Integer fx:value="20"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </HBox>
+
+    </VBox>
+</VBox>

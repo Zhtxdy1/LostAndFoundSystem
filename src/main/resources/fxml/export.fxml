@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.ExportController"
+      spacing="20"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 30 40 40 40;">
+
+    <!-- ========== 标题 ========== -->
+    <Label text="📤 数据导出"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+    <!-- ========== 导出卡片 ========== -->
+    <VBox spacing="16" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 24 28 24 28; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+
+        <Label text="选择要导出的数据"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+        <Separator/>
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="📋 导出寻物数据" onAction="#handleExportLost"
+                    style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 12 30 12 30; -fx-cursor: hand;"/>
+            <Button text="🏷️ 导出招领数据" onAction="#handleExportFound"
+                    style="-fx-background-color: #388E3C; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 12 30 12 30; -fx-cursor: hand;"/>
+        </HBox>
+
+        <Label fx:id="exportMessageLabel" text="" visible="false" managed="false"
+               style="-fx-font-size: 14px; -fx-wrap-text: true; -fx-alignment: CENTER;"/>
+
+        <Label text="文件将保存在项目目录下的 exports 文件夹中"
+               style="-fx-font-size: 13px; -fx-text-fill: #78909C; -fx-alignment: CENTER;"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,114 @@
+/* ============================================
+   全局样式 - 蓝白色系校园风
+   ============================================ */
+
+/* ---------- 根节点 ---------- */
+.root {
+    -fx-font-family: "Microsoft YaHei", "PingFang SC", "System", sans-serif;
+    -fx-background-color: #f0f4f8;
+}
+
+/* ---------- 登录/注册卡片 ---------- */
+.login-pane, .register-pane {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 20, 0, 0, 4);
+    -fx-padding: 40 50 40 50;
+    -fx-pref-width: 420;
+}
+
+.login-title, .register-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976D2;
+    -fx-alignment: center;
+}
+
+.login-subtitle, .register-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #757575;
+    -fx-alignment: center;
+}
+
+/* ---------- 表单标签 ---------- */
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #424242;
+    -fx-font-weight: 600;
+}
+
+/* ---------- 输入框 ---------- */
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #f5f7fa;
+    -fx-background-radius: 6;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 14px;
+    -fx-pref-height: 38;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: #2196F3;
+    -fx-background-color: #ffffff;
+}
+
+/* ---------- 按钮 ---------- */
+.primary-button {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6;
+    -fx-pref-height: 42;
+    -fx-pref-width: 200;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1976D2;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #1565C0;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2196F3;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+
+.secondary-button:hover {
+    -fx-text-fill: #1976D2;
+    -fx-underline: true;
+}
+
+/* ---------- 错误/提示标签 ---------- */
+.error-label {
+    -fx-text-fill: #f44336;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+.success-label {
+    -fx-text-fill: #4CAF50;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+/* ---------- 超链接样式 ---------- */
+.hyperlink {
+    -fx-text-fill: #2196F3;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #1976D2;
+    -fx-underline: true;
+}

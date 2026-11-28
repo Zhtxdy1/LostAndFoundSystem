@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.Integer?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.AuditFoundController"
+      spacing="16"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 20 30 20 30;">
+
+    <!-- ========== 标题 ========== -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="✅ 招领审核"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+        <Label fx:id="countLabel" text="待审核：0 条"
+               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+    </HBox>
+
+    <!-- ========== 搜索栏 ========== -->
+    <GridPane hgap="12" vgap="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+        <Label text="关键词：" GridPane.rowIndex="0" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+        <TextField fx:id="keywordField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                   promptText="物品名称/发布者" style="-fx-pref-width: 180;"/>
+
+        <Label text="分类：" GridPane.rowIndex="0" GridPane.columnIndex="2"
+               style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+        <ComboBox fx:id="categoryCombo" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                  promptText="全部分类" style="-fx-pref-width: 150;"/>
+
+        <HBox GridPane.rowIndex="0" GridPane.columnIndex="4" spacing="12" alignment="CENTER_RIGHT">
+            <Button text="🔍 搜索" onAction="#handleSearch"
+                    style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 24 8 24; -fx-cursor: hand;"/>
+            <Button text="🔄 重置" onAction="#handleReset"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 8 20 8 20; -fx-cursor: hand;"/>
+        </HBox>
+    </GridPane>
+
+    <!-- ========== 表格 ========== -->
+    <TableView fx:id="foundTableView"
+               style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);"
+               VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60" resizable="false"/>
+            <TableColumn fx:id="itemNameColumn" text="物品名称" prefWidth="180"/>
+            <TableColumn fx:id="categoryColumn" text="分类" prefWidth="120"/>
+            <TableColumn fx:id="locationColumn" text="捡拾地点" prefWidth="160"/>
+            <TableColumn fx:id="storageColumn" text="暂存位置" prefWidth="140"/>
+            <TableColumn fx:id="foundTimeColumn" text="捡拾时间" prefWidth="160"/>
+            <TableColumn fx:id="publisherColumn" text="发布者" prefWidth="100"/>
+            <TableColumn fx:id="actionColumn" text="操作" prefWidth="200" resizable="false"/>
+        </columns>
+
+        <placeholder>
+            <Label text="暂无待审核的招领启事"
+                   style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+        </placeholder>
+    </TableView>
+
+    <!-- ========== 分页控件 ========== -->
+    <HBox spacing="12" alignment="CENTER" style="-fx-padding: 8 0 4 0;">
+        <Button text="◀ 上一页" onAction="#handlePrevPage"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Label fx:id="pageInfoLabel" text="第 1 / 1 页"
+               style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+        <Button text="下一页 ▶" onAction="#handleNextPage"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="每页显示：" style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+        <ComboBox fx:id="pageSizeCombo" value="10" style="-fx-pref-width: 70;"
+                  onAction="#handlePageSizeChange">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <Integer fx:value="5"/>
+                    <Integer fx:value="10"/>
+                    <Integer fx:value="20"/>
+                    <Integer fx:value="50"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+    </HBox>
+</VBox>

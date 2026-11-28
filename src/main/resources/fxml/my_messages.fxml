@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.Integer?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.MyMessagesController"
+      spacing="16"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 20 30 20 30;">
+
+    <!-- ========== 标题栏 ========== -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="💬 我的消息"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+        <Label fx:id="unreadLabel" text="未读：0 条"
+               style="-fx-font-size: 14px; -fx-text-fill: #f44336; -fx-font-weight: 600;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="✅ 全部已读" onAction="#handleMarkAllRead"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- ========== 主内容：列表 + 详情 ========== -->
+    <SplitPane dividerPositions="0.4" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: transparent;">
+
+        <!-- 左侧：消息列表 -->
+        <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 8 0 8 0; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+            <ListView fx:id="messageListView" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label text="暂无消息"
+                           style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+                </placeholder>
+            </ListView>
+            <!-- 分页 -->
+            <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 12 8 12;">
+                <Button text="◀" onAction="#handlePrevPage"
+                        style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 4 12 4 12; -fx-cursor: hand;"/>
+                <Label fx:id="pageInfoLabel" text="1 / 1"
+                       style="-fx-font-size: 13px; -fx-text-fill: #546E7A;"/>
+                <Button text="▶" onAction="#handleNextPage"
+                        style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 4 12 4 12; -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="每页：" style="-fx-font-size: 12px; -fx-text-fill: #78909C;"/>
+                <ComboBox fx:id="pageSizeCombo" value="10" style="-fx-pref-width: 60;"
+                          onAction="#handlePageSizeChange">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <Integer fx:value="5"/>
+                            <Integer fx:value="10"/>
+                            <Integer fx:value="20"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+        </VBox>
+
+        <!-- 右侧：详情 -->
+        <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+            <!-- 当没有选中消息时显示提示 -->
+            <Label fx:id="noSelectionLabel" text="请从左侧选择一条消息"
+                   style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px; -fx-alignment: CENTER;"
+                   VBox.vgrow="ALWAYS"/>
+
+            <!-- 详情内容（默认隐藏） -->
+            <VBox fx:id="detailContainer" visible="false" managed="false" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="detailTitle" text="标题"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #263238; -fx-wrap-text: true;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="detailStatus" text="未读"
+                           style="-fx-font-size: 12px; -fx-padding: 2 12 2 12; -fx-background-radius: 10;"/>
+                </HBox>
+                <Label fx:id="detailTime" text="2026-07-17 14:30"
+                       style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+                <Separator/>
+                <Label fx:id="detailContent" text="内容"
+                       style="-fx-font-size: 14px; -fx-text-fill: #424242; -fx-wrap-text: true;"
+                       VBox.vgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button fx:id="markReadBtn" text="📌 标记已读" onAction="#handleMarkRead"
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 6 20 6 20; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </SplitPane>
+</VBox>

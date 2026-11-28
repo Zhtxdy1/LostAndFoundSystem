@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.CategoryManageController"
+      spacing="16"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 20 30 20 30;">
+
+    <!-- ===== 标题 ===== -->
+    <Label text="🏷️ 分类管理"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+    <!-- ===== 新增分类区域 ===== -->
+    <HBox spacing="12" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16 20 16 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+        <Label text="新增分类：" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+        <TextField fx:id="newCategoryField" promptText="请输入分类名称" style="-fx-pref-width: 200;"/>
+        <Button text="➕ 添加" onAction="#handleAddCategory"
+                style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 6 20 6 20; -fx-cursor: hand;"/>
+        <Label fx:id="messageLabel" text="" visible="false" managed="false"
+               style="-fx-font-size: 14px; -fx-wrap-text: true;"/>
+    </HBox>
+
+    <!-- ===== 分类列表 ===== -->
+    <TableView fx:id="categoryTableView"
+               style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);"
+               VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="80" resizable="false"/>
+            <TableColumn fx:id="nameColumn" text="分类名称" prefWidth="300"/>
+            <TableColumn fx:id="actionColumn" text="操作" prefWidth="300" resizable="false"/>
+        </columns>
+        <placeholder>
+            <Label text="暂无分类数据"
+                   style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+        </placeholder>
+    </TableView>
+
+</VBox>

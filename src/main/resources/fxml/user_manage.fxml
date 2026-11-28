@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.Integer?>
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.UserManageController"
+      spacing="16"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 20 30 20 30;">
+
+    <!-- ========== 标题 ========== -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="👥 用户管理"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+        <Label fx:id="countLabel" text="共 0 位用户"
+               style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+    </HBox>
+
+    <!-- ========== 搜索栏 ========== -->
+    <HBox spacing="12" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12 16 12 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+        <Label text="搜索：" style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+        <TextField fx:id="searchField" promptText="姓名 / 学号" onAction="#handleSearch"
+                   style="-fx-pref-width: 200;"/>
+        <Button text="🔍 搜索" onAction="#handleSearch"
+                style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Button text="🔄 重置" onAction="#handleReset"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ 新增管理员" onAction="#handleAddAdmin"
+                style="-fx-background-color: #388E3C; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- ========== 表格 ========== -->
+    <TableView fx:id="userTableView"
+               style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);"
+               VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60" resizable="false"/>
+            <TableColumn fx:id="nameColumn" text="姓名" prefWidth="120"/>
+            <TableColumn fx:id="studentIdColumn" text="学号/工号" prefWidth="140"/>
+            <TableColumn fx:id="departmentColumn" text="院系" prefWidth="150"/>
+            <TableColumn fx:id="phoneColumn" text="电话" prefWidth="130"/>
+            <TableColumn fx:id="roleColumn" text="角色" prefWidth="80"/>
+            <TableColumn fx:id="statusColumn" text="状态" prefWidth="80"/>
+            <TableColumn fx:id="actionColumn" text="操作" prefWidth="280" resizable="false"/>
+        </columns>
+
+        <!-- 空数据提示 -->
+        <placeholder>
+            <Label text="暂无用户数据"
+                   style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+        </placeholder>
+    </TableView>
+
+    <!-- ========== 分页控件 ========== -->
+    <HBox spacing="12" alignment="CENTER" style="-fx-padding: 8 0 4 0;">
+        <Button text="◀ 上一页" onAction="#handlePrevPage"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Label fx:id="pageInfoLabel" text="第 1 / 1 页"
+               style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+        <Button text="下一页 ▶" onAction="#handleNextPage"
+                style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="每页显示：" style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+        <ComboBox fx:id="pageSizeCombo" value="10" style="-fx-pref-width: 70;"
+                  onAction="#handlePageSizeChange">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <Integer fx:value="5"/>
+                    <Integer fx:value="10"/>
+                    <Integer fx:value="20"/>
+                    <Integer fx:value="50"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+    </HBox>
+
+</VBox>

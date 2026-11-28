@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.Integer?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lostandfoundsystem.controller.AnnouncementManageController"
+      spacing="16"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 20 30 20 30;">
+
+    <!-- ===== 标题 ===== -->
+    <Label text="📢 公告管理"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+    <!-- ===== 发布公告卡片 ===== -->
+    <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+
+        <Label text="发布新公告"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+
+        <HBox spacing="16">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="标题 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+                <TextField fx:id="titleField" promptText="请输入公告标题"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="4">
+            <Label text="内容 *" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #424242;"/>
+            <TextArea fx:id="contentArea" promptText="请输入公告内容..."
+                      style="-fx-pref-height: 80; -fx-wrap-text: true; -fx-background-color: #f5f7fa; -fx-background-radius: 4;"/>
+        </VBox>
+
+        <Label fx:id="messageLabel" text="" visible="false" managed="false"
+               style="-fx-font-size: 14px; -fx-wrap-text: true;"/>
+
+        <HBox alignment="CENTER" spacing="12">
+            <Button text="📤 发布公告" onAction="#handlePublish"
+                    style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 40 10 40; -fx-cursor: hand;"/>
+            <Button text="🔄 重置" onAction="#handleReset"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 10 24 10 24; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===== 公告列表卡片 ===== -->
+    <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20 24 20 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <Label text="已有公告"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+            <Label fx:id="countLabel" text="共 0 条"
+                   style="-fx-font-size: 14px; -fx-text-fill: #78909C;"/>
+        </HBox>
+
+        <TableView fx:id="announcementTableView" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="60" resizable="false"/>
+                <TableColumn fx:id="titleColumn" text="标题" prefWidth="250"/>
+                <TableColumn fx:id="contentColumn" text="内容摘要" prefWidth="300"/>
+                <TableColumn fx:id="timeColumn" text="发布时间" prefWidth="160"/>
+                <TableColumn fx:id="actionColumn" text="操作" prefWidth="150" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="暂无公告" style="-fx-text-fill: #BDBDBD; -fx-font-size: 16px;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- 分页 -->
+        <HBox spacing="12" alignment="CENTER" style="-fx-padding: 8 0 4 0;">
+            <Button text="◀ 上一页" onAction="#handlePrevPage"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+            <Label fx:id="pageInfoLabel" text="第 1 / 1 页"
+                   style="-fx-font-size: 14px; -fx-text-fill: #546E7A;"/>
+            <Button text="下一页 ▶" onAction="#handleNextPage"
+                    style="-fx-background-color: #ECEFF1; -fx-text-fill: #37474F; -fx-background-radius: 6; -fx-padding: 6 16 6 16; -fx-cursor: hand;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="每页显示：" style="-fx-font-size: 13px; -fx-text-fill: #78909C;"/>
+            <ComboBox fx:id="pageSizeCombo" value="10" style="-fx-pref-width: 70;"
+                      onAction="#handlePageSizeChange">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <Integer fx:value="5"/>
+                        <Integer fx:value="10"/>
+                        <Integer fx:value="20"/>
+                        <Integer fx:value="50"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </HBox>
+    </VBox>
+
+</VBox>
